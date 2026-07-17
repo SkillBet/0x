@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --color-casino-bg: #0a0b0f;
+  --color-casino-surface: #11121a;
+  --color-casino-elevated: #1a1b24;
+  --color-casino-border: #252736;
+  --color-casino-text: #f0f0f5;
+  --color-casino-muted: #6b6f7e;
+  --color-casino-accent: #00d4aa;
+  --color-casino-win: #00d4aa;
+  --color-casino-loss: #ff4d6d;
+  --color-casino-gold: #ffd700;
+}
+
+body {
+  background: #0a0b0f;
+  color: #f0f0f5;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Real Surface Panels (not glass) ─── */
+.surface {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%), #11121a;
+  border: 1px solid #252736;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.surface-elevated {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%), #1a1b24;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* ─── Accent Glow ─── */
+.glow-accent {
+  box-shadow: 0 0 0 1px rgba(0,212,170,0.15), 0 0 20px rgba(0,212,170,0.08);
+}
+
+.glow-win {
+  box-shadow: 0 0 0 1px rgba(0,212,170,0.2), 0 0 30px rgba(0,212,170,0.15);
+}
+
+/* ─── Text Utilities ─── */
+.text-gradient {
+  background: linear-gradient(135deg, #00d4aa 0%, #00a8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  background: linear-gradient(135deg, #00d4aa, #00b894);
+  color: #0a0b0f;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,212,170,0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #f0f0f5;
+  border: 1px solid #252736;
+  border-radius: 10px;
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(0,212,170,0.3);
+  background: rgba(0,212,170,0.05);
+}
+
+/* ─── Game Cards ─── */
+.game-card {
+  background: #11121a;
+  border: 1px solid #252736;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+}
+
+.game-card:hover {
+  border-color: rgba(0,212,170,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,212,170,0.1);
+}
+
+.game-card:hover .game-card-preview {
+  transform: scale(1.05);
+}
+
+.game-card-preview {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ─── Live Feed Ticker ─── */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker {
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(0,212,170,0.1); }
+  50% { box-shadow: 0 0 20px rgba(0,212,170,0.25), 0 0 40px rgba(0,212,170,0.08); }
+}
+
+@keyframes ball-spin {
+  0% { transform: rotateX(0deg) scale(1); }
+  50% { transform: rotateX(180deg) scale(0.95); }
+  100% { transform: rotateX(360deg) scale(1); }
+}
+
+@keyframes ball-land {
+  0% { transform: scale(1.3); opacity: 0.7; }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+}
+
+@keyframes slide-down {
+  0% { transform: translateY(-100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-ball-spin {
+  animation: ball-spin 1.5s ease-in-out;
+}
+
+.animate-ball-land {
+  animation: ball-land 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0b0f; }
+::-webkit-scrollbar-thumb { background: #252736; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3d4f; }
+
+/* ─── Selection ─── */
+::selection { background: rgba(0,212,170,0.2); color: white; }
+
+/* ─── Focus ─── */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid rgba(0,212,170,0.4);
+  outline-offset: 2px;
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
